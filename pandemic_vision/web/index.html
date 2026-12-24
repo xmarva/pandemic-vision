@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pandemic Vision</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <img src="logo.svg" alt="" width="32" height="32">
+    <h1>Pandemic Vision</h1>
+    <span class="status" id="status" role="status"></span>
+    <button class="icon-button" id="theme" type="button" aria-label="Switch between light and dark theme">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+        <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/>
+      </svg>
+    </button>
+  </header>
+
+  <p class="empty-page" id="empty">Nothing recorded yet. Start the program and keep this page open.</p>
+
+  <main id="dashboard" hidden>
+    <div class="filters">
+      <div class="segmented" id="range" role="group" aria-label="Time range">
+        <button type="button" data-range="day">24 hours</button>
+        <button type="button" data-range="week">7 days</button>
+      </div>
+      <span class="muted" id="period"></span>
+      <span class="muted source" id="source"></span>
+    </div>
+
+    <section class="tiles" aria-label="Summary">
+      <article class="tile" data-tile="people">
+        <h2>People seen</h2>
+        <p class="value"></p>
+        <p class="note"></p>
+      </article>
+      <article class="tile" data-tile="compliance">
+        <h2>Wearing a mask</h2>
+        <p class="value"></p>
+        <div class="meter"><i></i></div>
+        <p class="note"></p>
+      </article>
+      <article class="tile" data-tile="no_mask">
+        <h2>Without a mask</h2>
+        <p class="value"></p>
+        <p class="note"></p>
+      </article>
+      <article class="tile" data-tile="violations">
+        <h2>Distance violations</h2>
+        <p class="value"></p>
+        <p class="note"></p>
+      </article>
+    </section>
+
+    <section class="pair" aria-label="Latest violations">
+      <article class="card shot" data-shot="no_mask" data-tracks="masks" data-empty="No one without a mask so far">
+        <header><h2>Last person without a mask</h2><time class="muted"></time></header>
+        <a target="_blank" hidden><img alt="Video frame with a person who does not wear a mask"></a>
+        <p class="empty"></p>
+      </article>
+      <article class="card shot" data-shot="distance" data-tracks="distance" data-empty="Everyone keeps their distance so far">
+        <header><h2>Last distance violation</h2><time class="muted"></time></header>
+        <a target="_blank" hidden><img alt="Video frame with people who stand too close to each other"></a>
+        <p class="empty"></p>
+      </article>
+    </section>
+
+    <section class="pair" aria-label="Charts">
+      <article class="card chart" data-chart="masks">
+        <header><h2>Masks</h2><button class="text-button" type="button" aria-pressed="false">Table</button></header>
+        <div class="legend"></div>
+        <div class="plot"></div>
+      </article>
+      <article class="card chart" data-chart="distance">
+        <header><h2>Visitors and distance violations</h2><button class="text-button" type="button" aria-pressed="false">Table</button></header>
+        <div class="legend"></div>
+        <div class="plot"></div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
